@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 root=Path(__file__).resolve().parents[2]
 docs=root/'docs'
-files=['.nojekyll','index.html','app.js','style.css','ornament.svg',
+files=['.nojekyll','index.html','app.js','style.css','ornament.svg','preview.mp4',
        'assets/table.jpg','assets/thumb.jpg','assets/pieces.webp','assets/puzzle.js',
        'assets/outlines.js','assets/options.js']
 out=root/'analysis'/'results'/'kover-pages.zip'

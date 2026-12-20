@@ -32,10 +32,15 @@
     <div class="stats"><span><b id="count">0</b> из 1 000 деталей</span><strong id="percent">0%</strong></div>
     <input type="range" id="seek" aria-label="Собрано деталей" min="0" max="1000" value="0">
   </div>
-  <button id="photo" title="Найти деталь на столе (Ф)" aria-label="Найти деталь на фото стола" aria-haspopup="dialog">
-    <img alt="Стол с разложенными деталями" src="./assets/thumb.jpg">
-    <svg><use href="#large"/></svg>
-  </button>
+  <div class="header-actions">
+    <a href="https://github.com/ijustbsd/kover" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий на GitHub (в новой вкладке)">
+      GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <button id="photo" title="Найти деталь на столе (Ф)" aria-label="Найти деталь на фото стола" aria-haspopup="dialog">
+      <img alt="Стол с разложенными деталями" src="./assets/thumb.jpg">
+      <svg><use href="#large"/></svg>
+    </button>
+  </div>
 </header>
 <main>
   <canvas id="board" aria-label="Пазл «Ковёр». Колёсико меняет масштаб. Перетаскивайте, чтобы перемещаться. Нажмите на деталь, чтобы найти её на столе."></canvas>
