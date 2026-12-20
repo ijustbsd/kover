@@ -1,0 +1,12 @@
+# macOS и Python
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Локальные данные и результаты анализа фотографий
+/analysis/intermediate/
+/analysis/pieces/
+/analysis/results/
