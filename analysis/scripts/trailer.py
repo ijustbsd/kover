@@ -1,9 +1,9 @@
-"""Build a 10 s animated README cover and the sound-on H.264 trailer.
+"""Build the 10 s H.264 trailer with sound.
 
 Run with analysis/.venv/bin/python analysis/scripts/trailer.py from the repo.
-Requires Chrome, FFmpeg with libx264, img2webp, and analysis/requirements.txt.
-Use 'proof' for a storyboard, 'frames' to render only, 'encode' for a recut
-from existing frames, or 'cover' to optimize just the animated WebP.
+Requires Chrome, FFmpeg with libx264, and analysis/requirements.txt.
+Use 'proof' for a storyboard, 'frames' to render only, or 'encode' for a
+recut from existing frames.
 """
 import base64
 import os
@@ -21,7 +21,6 @@ CHROME=os.environ.get('CHROME','/Applications/Google Chrome.app/Contents/MacOS/G
 WIDTH=1920
 FPS=50
 LENGTH=10
-COVER=ROOT/'.github'/'kover.webp'
 MOVIE=DOCS/'preview.mp4'
 
 def run(*args):
@@ -135,22 +134,9 @@ def movie():
            '-c:a','aac','-b:a','192k','-metadata','title=Ковёр — 1 000 деталей',MOVIE)
     print(MOVIE,MOVIE.stat().st_size,flush=True)
 
-def cover(width=832,quality=60):
-    """Encode a looping, soundless Markdown preview from the same frames."""
-    output=WORK/f'cover-{width}'
-    output.mkdir(exist_ok=True)
-    ffmpeg('-framerate',FPS,'-i',WORK/'frames'/'%04d.jpg',
-           '-vf',f"select=not(mod(n\\,2)),scale={width}:-1:flags=lanczos",
-           '-fps_mode','passthrough','-start_number','0',output/'%04d.png')
-    files=[output/f'{i:04d}.png' for i in range(FPS*LENGTH//2)]
-    run('img2webp','-loop','0','-kmax','0','-lossy','-m','4','-q',quality,
-        '-d',2000//FPS,*files,'-o',COVER)
-    print(COVER,COVER.stat().st_size,flush=True)
-
 if __name__=='__main__':
     WORK.mkdir(parents=True,exist_ok=True)
     command=sys.argv[1] if len(sys.argv)>1 else 'all'
     if command=='proof':frames(True)
     if command in ('all','frames'):frames()
     if command in ('all','encode','movie'):movie()
-    if command in ('all','encode','cover'):cover(*map(int,sys.argv[2:]))
